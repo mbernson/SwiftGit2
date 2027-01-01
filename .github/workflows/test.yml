@@ -2,12 +2,13 @@ name: Test
 
 on:
   push:
-    branches: ["main", "develop"]
+    branches: ["main", "master", "develop"]
   pull_request:
-    branches: ["main", "develop"]
+    branches: ["main", "master", "develop"]
 
 jobs:
-  build:
+  test-macos:
+    name: Test on macOS
     runs-on: macos-latest
 
     steps:
@@ -16,3 +17,14 @@ jobs:
         submodules: true
     - name: Run tests
       run: swift test
+
+  build-ios:
+    name: Build for iOS Simulator
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        submodules: true
+    - name: Build
+      run: xcodebuild build -scheme SwiftGit2 -destination 'generic/platform=iOS Simulator'
