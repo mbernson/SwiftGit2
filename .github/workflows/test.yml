@@ -4,7 +4,6 @@ on:
   push:
     branches: ["main", "master", "develop"]
   pull_request:
-    branches: ["main", "master", "develop"]
 
 jobs:
   test-macos:
@@ -27,4 +26,4 @@ jobs:
       with:
         submodules: true
     - name: Build
-      run: xcodebuild build -scheme SwiftGit2 -destination 'generic/platform=iOS Simulator'
+      run: xcodebuild build-for-testing -scheme SwiftGit2 -destination 'generic/platform=iOS Simulator'

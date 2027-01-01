@@ -15,7 +15,7 @@ swift test                    # run all tests
 swift test --filter Repository # run one Suite (matches @Suite name or type)
 ```
 
-Tests must run on macOS. CI (`.github/workflows/test.yml`) runs `swift test` on `macos-latest` and builds for the iOS Simulator, for pushes/PRs to `main`, `master` and `develop`.
+Tests must run on macOS. CI (`.github/workflows/test.yml`) runs `swift test` on `macos-latest` and builds the package and its tests for the iOS Simulator, for all PRs and for pushes to `main`, `master` and `develop`.
 
 Linting uses SwiftLint per `.swiftlint.yml` (mandatory trailing commas, many opt-in rules). Note `.editorconfig` mandates **tabs** for indentation in `.swift` files.
 
